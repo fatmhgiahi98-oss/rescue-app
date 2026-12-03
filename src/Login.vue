@@ -24,8 +24,9 @@
 </template>
 
 <script setup lang="ts">
+const emit = defineEmits(['login-success'])
+
 const handleLogin = () => {
-  // برای دموی فعلی، بعد از کلیک روی ورود، به داشبورد می‌رویم
-  window.location.reload(); 
+  emit('login-success')
 }
 </script>

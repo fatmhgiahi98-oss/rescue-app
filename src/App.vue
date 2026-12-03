@@ -1,13 +1,27 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import Login from './Login.vue'
 
-const isLoggedIn = ref(true)
+const isLoggedIn = ref(false)
+
+onMounted(() => {
+  if (window.location.pathname === '/dashboard') {
+    isLoggedIn.value = true
+  }
+})
+
+const goToDashboard = () => {
+  window.history.pushState({}, '', '/dashboard')
+  isLoggedIn.value = true
+}
 </script>
 
 <template>
   <div>
-    <Login v-if="!isLoggedIn" />
+    <!-- صفحه لاگین -->
+    <Login v-if="!isLoggedIn" @login-success="goToDashboard" />
+
+    <!-- داشبورد -->
     <div v-else class="flex h-screen bg-gray-100" dir="rtl">
       <aside class="w-64 bg-white shadow-md flex flex-col">
         <div class="h-16 flex items-center justify-center border-b">
